@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jambatan Tunai 2026–2031 — Pelan Persaraan Awal (nm2y)</title>
+<style>
+:root{
+  --bg:#f7f9fc; --card:#ffffff; --ink:#0b1b2b; --muted:#6b7280; --line:#e6eef4;
+  --accent:#2563eb; --accent2:#10b981; --warn:#f59e0b; --bad:#ef4444; --good:#16a34a;
+  --chip:#eef2ff; --radius:14px; --gap:16px; --shadow:0 6px 22px rgba(14,30,37,.08);
+}
+*{box-sizing:border-box} html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,#fff,rgba(255,255,255,.85));
+  backdrop-filter:saturate(1.1) blur(6px);border-bottom:1px solid var(--line)}
+.header-wrap{max-width:1100px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:18px;margin:0} .sub{color:var(--muted);font-size:12px}
+main{max-width:1100px;margin:auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.row{display:grid;grid-template-columns:1fr;gap:var(--gap)}
+@media(min-width:900px){.row-2{grid-template-columns:1fr 1fr}.row-3{grid-template-columns:1fr 1fr 1fr}}
+section{padding:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.tab{padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#111;cursor:pointer}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.hidden{display:none}
+h2{margin:0 0 6px;font-size:16px} h3{margin:8px 0 6px;font-size:14px;color:#0f172a}
+label{display:block;font-size:12px;color:#334155;margin-bottom:4px}
+input[type="number"],input[type="text"],select,textarea{
+  width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff
+}
+small.help{color:var(--muted);display:block;margin-top:4px}
+.kpi{display:flex;align-items:center;justify-content:space-between;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.kpi strong{font-size:18px}
+.badge{padding:4px 8px;border-radius:999px;background:var(--chip);font-size:12px}
+.badge.ok{background:#ecfdf5;color:#065f46}
+.badge.warn{background:#fffbeb;color:#92400e}
+.badge.bad{background:#fef2f2;color:#991b1b}
+.grid{display:grid;gap:12px}
+.grid-2{grid-template-columns:1fr 1fr}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+@media(min-width:900px){.grid-2{display:grid}.grid-3{display:grid}}
+.table{width:100%;border-collapse:collapse;font-size:13px}
+.table th,.table td{border:1px solid var(--line);padding:8px;text-align:left;background:#fff}
+.table th{background:#f3f6ff}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.ghost{background:#fff}
+hr.sep{border:none;border-top:1px dashed var(--line);margin:12px 0}
+.notice{padding:10px 12px;border:1px dashed var(--line);border-radius:10px;background:#f9fafb;font-size:13px;color:#374151}
+.progress{height:10px;background:#eef2ff;border-radius:999px;overflow:hidden}
+.bar{height:100%;background:var(--accent2);width:0%}
+.pill{display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#fff}
+footer{max-width:1100px;margin:24px auto;padding:0 16px 32px;color:var(--muted);font-size:12px}
+.print-note{font-size:12px;color:var(--muted)}
+/* mini bar chart (div-based) */
+.chart{display:grid;grid-auto-flow:column;gap:6px;align-items:end;height:120px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.barv{width:14px;background:linear-gradient(180deg,var(--accent),#93c5fd);border-radius:6px 6px 0 0}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:#475569;margin-top:6px}
+/* Print A4 */
+@media print{
+  header,.tabs,.actions,.print-hide{display:none!important}
+  body{background:#fff}
+  main{max-width:100%;padding:0}
+  section{padding:0}
+  .card{box-shadow:none;border:0}
+  .page{page-break-after:always;padding:24px}
+  .kpi strong{font-size:16px}
+  .table th,.table td{padding:6px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-wrap">
+    <div>
+      <h1>Jambatan Tunai 2026–2031</h1>
+      <div class="sub">Pelan kelangsungan 5 tahun (tanpa pencen) — simpanan, aset cair, pendapatan mikro, pendidikan & kecemasan</div>
+    </div>
+    <div style="margin-left:auto" class="actions">
+      <button class="ghost" id="btnExport">Eksport JSON</button>
+      <label class="pill print-hide">
+        <input type="file" id="fileImport" accept=".json" style="display:none">
+        <span style="cursor:pointer" id="btnImport">Import JSON</span>
+      </label>
+      <button class="ghost" onclick="window.print()">Cetak A4</button>
+      <button class="primary" id="btnSave">Simpan</button>
+    </div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+</header>
+
+<main>
+  <div id="views"></div>
+</main>
+
+<footer>© nm2ystudio · Reka bentuk ringan, offline & simpanan tempatan (localStorage). Versi: 1.0</footer>
+
+<script>
+/* ---------- Model Data (Default) ---------- */
+const START_MONTH = 8; // Ogos 2026
+const START_YEAR  = 2026;
+const MONTHS = 60;     // 5 tahun
+
+const state = {
+  meta:{
+    owner:"Nik Mazlee", lastSaved:null
+  },
+  keperluan:{
+    komitmen_bulanan: 6000, // termasuk hutang + belanja
+    mikro_retent: { pelanggan: 10, yuran: 100 }, // RM/bulan
+    inflasi_pct: 2.5
+  },
+  peruntukan4:{
+    operasi_pct:50, tetap_pct:20, pelaburan_pct:20, amanah_keluarga_pct:10
+  },
+  aset:[
+    // nilai semasa (RM), jenis cairan, catatan
+    {nama:"Tunai & Akaun Bank", nilai:80000, kategori:"Cecair (≤1 bulan)", catatan:"Akaun operasi 1 tahun"},
+    {nama:"ASB/TH", nilai:100000, kategori:"Separuh cair (1–6 bulan)", catatan:"Simpan tetap dividen"},
+    {nama:"Emas Fizikal", nilai:60000, kategori:"Separuh cair (1–6 bulan)", catatan:"Cair berperingkat"},
+    {nama:"Unit Amanah / Saham", nilai:80000, kategori:"Separuh cair (1–6 bulan)", catatan:"Cair ikut pasaran"},
+  ],
+  pendidikan:{
+    aktif:true, tempoh_tahun:4, kos_tahun:15000, mula_tahun:2026
+  },
+  kecemasan:{
+    sasaran_bulan:6, simpanan_sedia:10000
+  },
+  lain:{
+    nota:"Matlamat: tutup jurang 60 bulan tanpa pencen.",
+  }
+};
+
+/* ---------- Util ---------- */
+const $ = sel => document.querySelector(sel);
+const $$ = sel => Array.from(document.querySelectorAll(sel));
+function fmt(n){return (Number(n)||0).toLocaleString('ms-MY',{style:'currency',currency:'MYR',minimumFractionDigits:0})}
+function clamp(v,min,max){return Math.max(min,Math.min(max,v))}
+function todayISO(){return new Date().toISOString().slice(0,10)}
+function saveLocal(){
+  state.meta.lastSaved = todayISO();
+  localStorage.setItem('nm2y-jambatan', JSON.stringify(state));
+  alert('Disimpan ke peranti.');
+}
+function loadLocal(){
+  const raw = localStorage.getItem('nm2y-jambatan');
+  if(!raw) return;
+  try{
+    const obj = JSON.parse(raw);
+    Object.assign(state, obj);
+  }catch(e){console.warn('Fail rosak. Guna lalai.')}
+}
+
+/* ---------- Logik Kira ---------- */
+function mikroPendapatan(){
+  const m = state.keperluan.mikro_retent;
+  return (Number(m.pelanggan)||0) * (Number(m.yuran)||0);
+}
+function bulananKeperluanBersih(){
+  // komitmen - mikro
+  return Math.max(0, (Number(state.keperluan.komitmen_bulanan)||0) - mikroPendapatan());
+}
+function jumlahKeperluan60(){
+  // kira inflasi ringkas ke hadapan
+  const infl = (Number(state.keperluan.inflasi_pct)||0)/100;
+  let total=0, base=bulananKeperluanBersih();
+  for(let i=0;i<MONTHS;i++){
+    const yearIndex = Math.floor(i/12);
+    const adj = base * Math.pow(1+infl, yearIndex);
+    total += adj;
+  }
+  return Math.round(total);
+}
+function jumlahAsetCair(){
+  return state.aset
+    .filter(a=>a.kategori!=="Tidak cair (>6 bulan)")
+    .map(a=>Number(a.nilai)||0)
+    .reduce((x,y)=>x+y,0);
+}
+function danaPendidikanTotal(){
+  if(!state.pendidikan.aktif) return 0;
+  return (Number(state.pendidikan.tempoh_tahun)||0) * (Number(state.pendidikan.kos_tahun)||0);
+}
+function sasaranKecemasan(){
+  const k = Number(state.kecemasan.sasaran_bulan)||6;
+  const perBulan = Number(state.keperluan.komitmen_bulanan)||0;
+  return k * perBulan;
+}
+function statusBadge(value){
+  // value = ratio kecukupan aset cair berbanding keperluan 60 bulan + pendidikan + kecemasan
+  if(value>=1) return `<span class="badge ok">Kukuh</span>`;
+  if(value>=0.7) return `<span class="badge warn">Hampir Cukup</span>`;
+  return `<span class="badge bad">Risiko</span>`;
+}
+
+/* ---------- UI ---------- */
+const tabs = [
+  {id:'overview', label:'Overview'},
+  {id:'keperluan', label:'Komitmen & Mikro'},
+  {id:'aset', label:'Aset Cair'},
+  {id:'4akaun', label:'Sistem 4 Akaun'},
+  {id:'pendidikan', label:'Dana Pendidikan'},
+  {id:'kecemasan', label:'Dana Kecemasan'},
+  {id:'simulasi', label:'Simulasi 60 Bulan'},
+  {id:'eksport', label:'Eksport/Cetak'},
+  {id:'bantuan', label:'Bantuan'}
+];
+
+function renderTabs(active='overview'){
+  const host = $('#tabs'); host.innerHTML='';
+  tabs.forEach(t=>{
+    const b = document.createElement('button');
+    b.className = 'tab'+(t.id===active?' active':'');
+    b.textContent = t.label;
+    b.onclick = ()=>openTab(t.id);
+    host.appendChild(b);
+  });
+}
+
+function openTab(id){
+  renderTabs(id);
+  const v = $('#views'); v.innerHTML = '';
+  const wrap = document.createElement('div'); wrap.className='card';
+  const sec = document.createElement('section');
+  sec.innerHTML = viewMap[id]();
+  wrap.appendChild(sec); v.appendChild(wrap);
+  bindEvents(); // rebind
+  if(id==='simulasi') drawSimulasi();
+  if(id==='overview') drawMiniBars();
+}
+
+const viewMap = {
+  overview: ()=> {
+    const need60 = jumlahKeperluan60();
+    const aset = jumlahAsetCair();
+    const edu = danaPendidikanTotal();
+    const emerg = Math.max(0, sasaranKecemasan()- (Number(state.kecemasan.simpanan_sedia)||0));
+    const totalNeed = need60 + edu + Math.max(0, emerg);
+    const ratio = (aset / Math.max(1,totalNeed));
+    const micro = mikroPendapatan();
+    return `
+      <h2>Ringkasan & Status</h2>
+      <div class="row row-2" style="margin-top:8px">
+        <div class="kpi"><div>
+          <div>Keperluan 60 bulan (selepas mikro, +inflasi)</div>
+          <strong>${fmt(need60)}</strong>
+        </div><div>${statusBadge(aset/Math.max(1,need60))}</div></div>
+        <div class="kpi"><div>
+          <div>Aset cair + separa cair</div>
+          <strong>${fmt(aset)}</strong>
+        </div><div class="badge" title="Sumber aset untuk jambatan">Sumber Jambatan</div></div>
+      </div>
+
+      <div class="row row-3" style="margin-top:8px">
+        <div class="kpi"><div><div>Dana pendidikan (2026–${state.pendidikan.mula_tahun + state.pendidikan.tempoh_tahun -1})</div>
+        <strong>${fmt(edu)}</strong></div><div class="badge">Anak</div></div>
+        <div class="kpi"><div><div>Defisit dana kecemasan (sasaran ${state.kecemasan.sasaran_bulan} bulan)</div>
+        <strong>${fmt(Math.max(0, sasaranKecemasan()-state.kecemasan.simpanan_sedia))}</strong></div><div class="badge">Darurat</div></div>
+        <div class="kpi"><div><div>Pendapatan mikro-retainer (anggaran /bulan)</div>
+        <strong>${fmt(micro)}</strong></div><div class="badge">Masuk</div></div>
+      </div>
+
+      <hr class="sep">
+      <div class="notice">
+        <b>Ujian Ketahanan:</b> Aset cair perlu ≥ jumlah <i>Keperluan60</i> + <i>Dana Pendidikan</i> + <i>Defisit Kecemasan</i>.<br>
+        Status: ${statusBadge(ratio)} &nbsp; <span class="pill">Jumlah Perlu: <b>${fmt(totalNeed)}</b></span>
+      </div>
+
+      <div style="margin-top:12px">
+        <h3>Gambaran Mini (Bar)</h3>
+        <div class="chart" id="miniChart"></div>
+        <div class="legend"><span class="pill"><span style="width:10px;height:10px;background:var(--accent);display:inline-block;border-radius:2px"></span> Aset cair</span>
+        <span class="pill"><span style="width:10px;height:10px;background:#60a5fa;display:inline-block;border-radius:2px"></span> Keperluan60</span>
+        <span class="pill"><span style="width:10px;height:10px;background:#a7f3d0;display:inline-block;border-radius:2px"></span> Pendidikan</span>
+        <span class="pill"><span style="width:10px;height:10px;background:#fde68a;display:inline-block;border-radius:2px"></span> Kecemasan (defisit)</span></div>
+      </div>
+    `;
+  },
+
+  keperluan: ()=> `
+    <h2>Komitmen Bulanan & Pendapatan Mikro</h2>
+    <div class="grid grid-2">
+      <div>
+        <label>Jumlah komitmen bulanan (termasuk hutang & belanja)</label>
+        <input type="number" min="0" step="50" id="inKomit" value="${state.keperluan.komitmen_bulanan}">
+        <small class="help">Contoh: 6000</small>
+      </div>
+      <div>
+        <label>Inflasi % / tahun (anggaran)</label>
+        <input type="number" min="0" step="0.1" id="inInflasi" value="${state.keperluan.inflasi_pct}">
+      </div>
+    </div>
+    <h3 style="margin-top:12px">Pendapatan Mikro-Retainer</h3>
+    <div class="grid grid-3">
+      <div>
+        <label>Bilangan pelanggan langganan</label>
+        <input type="number" min="0" step="1" id="inPel" value="${state.keperluan.mikro_retent.pelanggan}">
+      </div>
+      <div>
+        <label>Yuran langganan (RM/bulan)</label>
+        <input type="number" min="0" step="10" id="inYuran" value="${state.keperluan.mikro_retent.yuran}">
+      </div>
+      <div>
+        <label>Anggaran pendapatan mikro (auto)</label>
+        <input type="text" disabled value="${fmt(mikroPendapatan())}">
+      </div>
+    </div>
+    <hr class="sep">
+    <div class="kpi"><div>
+      <div>Keperluan bersih /bulan <small>(komitmen – mikro)</small></div>
+      <strong id="outBersih">${fmt(bulananKeperluanBersih())}</strong>
+    </div><div class="badge">Auto-kira</div></div>
+  `,
+
+  aset: ()=> {
+    const rows = state.aset.map((a,i)=>`
+      <tr>
+        <td><input type="text" value="${a.nama}" data-row="${i}" data-col="nama"></td>
+        <td><input type="number" min="0" step="100" value="${a.nilai}" data-row="${i}" data-col="nilai"></td>
+        <td>
+          <select data-row="${i}" data-col="kategori">
+            ${["Cecair (≤1 bulan)","Separuh cair (1–6 bulan)","Tidak cair (>6 bulan)"].map(k=>`<option ${a.kategori===k?'selected':''}>${k}</option>`).join('')}
+          </select>
+        </td>
+        <td><input type="text" value="${a.catatan||''}" data-row="${i}" data-col="catatan"></td>
+        <td><button class="ghost" data-del="${i}">Buang</button></td>
+      </tr>`).join('');
+    return `
+      <h2>Aset Cair & Separa Cair</h2>
+      <div class="notice">Hanya aset "Cecair" dan "Separuh cair" dikira untuk jambatan tunai.</div>
+      <table class="table" style="margin-top:10px">
+        <thead><tr><th>Nama</th><th>Nilai (RM)</th><th>Kategori</th><th>Catatan</th><th></th></tr></thead>
+        <tbody id="asetRows">${rows||''}</tbody>
+        <tfoot>
+          <tr><td colspan="5">
+            <div class="actions">
+              <button class="primary" id="addAset">Tambah Aset</button>
+              <span class="pill">Jumlah aset (dikira): <b id="sumAset">${fmt(jumlahAsetCair())}</b></span>
+            </div>
+          </td></tr>
+        </tfoot>
+      </table>
+    `;
+  },
+
+  ["4akaun"]: ()=> `
+    <h2>Sistem 4 Akaun (Automasi Disiplin)</h2>
+    <div class="grid grid-4 grid-2">
+      <div><label>Operasi %</label><input type="number" min="0" max="100" id="pOperasi" value="${state.peruntukan4.operasi_pct}"></div>
+      <div><label>Tetap %</label><input type="number" min="0" max="100" id="pTetap" value="${state.peruntukan4.tetap_pct}"></div>
+      <div><label>Pelaburan %</label><input type="number" min="0" max="100" id="pPelaburan" value="${state.peruntukan4.pelaburan_pct}"></div>
+      <div><label>Amanah Keluarga %</label><input type="number" min="0" max="100" id="pAmanah" value="${state.peruntukan4.amanah_keluarga_pct}"></div>
+    </div>
+    <small class="help">Jumlah mesti 100%. Gunakan untuk displin aliran masuk (contoh: ganjaran, jual aset, pendapatan mikro).</small>
+    <hr class="sep">
+    <div class="notice">Contoh arahan bank tetap bulanan: pindah automatik mengikut peratus di atas pada 1hb setiap bulan.</div>
+  `,
+
+  pendidikan: ()=> `
+    <h2>Dana Pendidikan Anak</h2>
+    <div class="grid grid-3">
+      <div><label>Aktifkan dana pendidikan?</label>
+        <select id="eduAktif"><option ${state.pendidikan.aktif?'selected':''} value="1">Aktif</option><option ${!state.pendidikan.aktif?'selected':''} value="0">Tidak</option></select>
+      </div>
+      <div><label>Tempoh (tahun)</label><input type="number" min="0" id="eduTempoh" value="${state.pendidikan.tempoh_tahun}"></div>
+      <div><label>Kos setahun (RM)</label><input type="number" min="0" step="500" id="eduKos" value="${state.pendidikan.kos_tahun}"></div>
+      <div><label>Tahun mula</label><input type="number" min="2025" id="eduMula" value="${state.pendidikan.mula_tahun}"></div>
+      <div><label>Jumlah (auto)</label><input type="text" disabled value="${fmt(danaPendidikanTotal())}"></div>
+    </div>
+    <hr class="sep">
+    <div class="notice">Cadangan: asingkan dalam akaun khas (SSPN/ASB) supaya tidak bercampur dengan dana operasi.</div>
+  `,
+
+  kecemasan: ()=> `
+    <h2>Tabung Kecemasan</h2>
+    <div class="grid grid-3">
+      <div><label>Sasaran bilangan bulan</label><input type="number" min="1" id="kcBulan" value="${state.kecemasan.sasaran_bulan}"></div>
+      <div><label>Simpanan sedia ada (RM)</label><input type="number" min="0" step="100" id="kcSedia" value="${state.kecemasan.simpanan_sedia}"></div>
+      <div><label>Sasaran jumlah (auto)</label><input type="text" disabled value="${fmt(sasaranKecemasan())}"></div>
+    </div>
+    <div style="margin-top:12px">
+      <div class="progress"><div class="bar" id="kcBar" style="width:0%"></div></div>
+      <small class="help">Kemajuan terhadap sasaran</small>
+    </div>
+  `,
+
+  simulasi: ()=> {
+    return `
+      <h2>Simulasi Aliran Tunai 60 Bulan (Ogos 2026 – Julai 2031)</h2>
+      <div class="notice">Pendekatan ringkas: keperluan bulanan (selepas mikro) diselaraskan inflasi tahunan. Aset cair menjadi “sumber payung” dan dikurangkan mengikut penggunaan.</div>
+      <div id="simChart" class="chart" style="margin-top:10px"></div>
+      <div class="legend"><span class="pill"><span style="width:10px;height:10px;background:var(--accent);display:inline-block;border-radius:2px"></span> Baki aset</span>
+      <span class="pill"><span style="width:10px;height:10px;background:#60a5fa;display:inline-block;border-radius:2px"></span> Keperluan bulan</span></div>
+
+      <hr class="sep">
+      <table class="table">
+        <thead><tr><th>Bulan</th><th>Keperluan</th><th>Mikro Masuk</th><th>Penggunaan Aset</th><th>Baki Aset</th></tr></thead>
+        <tbody id="simRows"></tbody>
+      </table>
+    `;
+  },
+
+  eksport: ()=> {
+    const need60 = jumlahKeperluan60();
+    const aset = jumlahAsetCair();
+    const edu = danaPendidikanTotal();
+    const defK = Math.max(0, sasaranKecemasan()-state.kecemasan.simpanan_sedia);
+    return `
+      <h2>Eksport & Cetak</h2>
+      <div class="grid grid-2">
+        <div class="kpi"><div><div>Ringkas keperluan 60 bulan</div><strong>${fmt(need60)}</strong></div><div class="badge">Auto</div></div>
+        <div class="kpi"><div><div>Aset cair dikira</div><strong>${fmt(aset)}</strong></div><div class="badge">Auto</div></div>
+        <div class="kpi"><div><div>Dana pendidikan</div><strong>${fmt(edu)}</strong></div><div class="badge">Auto</div></div>
+        <div class="kpi"><div><div>Defisit kecemasan</div><strong>${fmt(defK)}</strong></div><div class="badge">Auto</div></div>
+      </div>
+      <hr class="sep">
+      <div class="print-note">Gunakan butang “Cetak A4” di atas untuk laporan satu muka (ringkasan) atau eksport JSON untuk sandaran/portabiliti.</div>
+    `;
+  },
+
+  bantuan: ()=> `
+    <h2>Bantuan Ringkas</h2>
+    <ul>
+      <li><b>Matlamat utama:</b> Pastikan aset cair ≥ jumlah keperluan 60 bulan + dana pendidikan + defisit kecemasan.</li>
+      <li><b>4 Akaun:</b> Disiplin aliran masuk (ganjaran, jual aset, pendapatan mikro) supaya tidak bocor.</li>
+      <li><b>Simulasi:</b> Tunjuk kadar pembakaran aset sepanjang 60 bulan; pantau titik “habis aset”.</li>
+      <li><b>Simpan data:</b> Semua data tersimpan di peranti (localStorage). Eksport JSON untuk sandaran.</li>
+    </ul>
+    <div class="notice">Tip: Jadualkan semula hutang sebelum Julai 2026 untuk tekanan tunai lebih rendah dalam 24 bulan pertama.</div>
+  `
+};
+
+/* ---------- Event Binding ---------- */
+function bindEvents(){
+  // Keperluan + Mikro
+  const inKomit = $('#inKomit'); if(inKomit) inKomit.oninput = e=>{state.keperluan.komitmen_bulanan = +e.target.value; $('#outBersih').textContent = fmt(bulananKeperluanBersih())}
+  const inInflasi = $('#inInflasi'); if(inInflasi) inInflasi.oninput = e=>{state.keperluan.inflasi_pct = +e.target.value}
+  const inPel = $('#inPel'); if(inPel) inPel.oninput = e=>{state.keperluan.mikro_retent.pelanggan = +e.target.value; const v = mikroPendapatan(); const out=$('#outBersih'); if(out) out.textContent=fmt(bulananKeperluanBersih())}
+  const inYuran = $('#inYuran'); if(inYuran) inYuran.oninput = e=>{state.keperluan.mikro_retent.yuran = +e.target.value; const out=$('#outBersih'); if(out) out.textContent=fmt(bulananKeperluanBersih())}
+
+  // Aset table
+  const add = $('#addAset'); if(add) add.onclick = ()=>{state.aset.push({nama:"Aset Baharu", nilai:0, kategori:"Cecair (≤1 bulan)", catatan:""}); openTab('aset')};
+  $$('#asetRows [data-col]').forEach(inp=>{
+    inp.oninput = e=>{
+      const r = +e.target.getAttribute('data-row');
+      const c = e.target.getAttribute('data-col');
+      state.aset[r][c] = (c==='nilai') ? +e.target.value : e.target.value;
+      const sum = $('#sumAset'); if(sum) sum.textContent = fmt(jumlahAsetCair());
+    }
+  });
+  $$('#asetRows [data-del]').forEach(btn=>{
+    btn.onclick = e=>{
+      const idx = +e.target.getAttribute('data-del');
+      state.aset.splice(idx,1); openTab('aset');
+    };
+  });
+
+  // 4 Akaun
+  const p1=$('#pOperasi'),p2=$('#pTetap'),p3=$('#pPelaburan'),p4=$('#pAmanah');
+  [p1,p2,p3,p4].filter(Boolean).forEach(el=>{
+    el.oninput = ()=>{
+      state.peruntukan4.operasi_pct   = +p1.value;
+      state.peruntukan4.tetap_pct     = +p2.value;
+      state.peruntukan4.pelaburan_pct = +p3.value;
+      state.peruntukan4.amanah_keluarga_pct = +p4.value;
+      const tot = state.peruntukan4.operasi_pct + state.peruntukan4.tetap_pct + state.peruntukan4.pelaburan_pct + state.peruntukan4.amanah_keluarga_pct;
+      if(tot!==100) {p4.style.borderColor='var(--bad)'} else {p4.style.borderColor='var(--line)'}
+    };
+  });
+
+  // Pendidikan
+  const eduA = $('#eduAktif'), eduT=$('#eduTempoh'), eduK=$('#eduKos'), eduM=$('#eduMula');
+  if(eduA) eduA.onchange = e=>{state.pendidikan.aktif = e.target.value==='1'}
+  if(eduT) eduT.oninput = e=>{state.pendidikan.tempoh_tahun = +e.target.value}
+  if(eduK) eduK.oninput = e=>{state.pendidikan.kos_tahun = +e.target.value}
+  if(eduM) eduM.oninput = e=>{state.pendidikan.mula_tahun = +e.target.value}
+
+  // Kecemasan
+  const kcB=$('#kcBulan'),kcS=$('#kcSedia');
+  if(kcB) kcB.oninput = e=>{state.kecemasan.sasaran_bulan = +e.target.value; updateKcBar()}
+  if(kcS) kcS.oninput = e=>{state.kecemasan.simpanan_sedia = +e.target.value; updateKcBar()}
+  updateKcBar();
+
+  // Save / Export / Import
+  $('#btnSave').onclick = saveLocal;
+  $('#btnExport').onclick = ()=>{
+    const blob = new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `jambatan-tunai-${todayISO()}.json`;
+    a.click();
+  };
+  $('#btnImport').onclick = ()=> $('#fileImport').click();
+  $('#fileImport').onchange = (e)=>{
+    const file = e.target.files[0]; if(!file) return;
+    const fr = new FileReader();
+    fr.onload = ()=>{ try{
+        const obj = JSON.parse(fr.result);
+        Object.assign(state,obj);
+        openTab('overview');
+        alert('Data berjaya diimport.');
+      }catch(err){ alert('Fail tidak sah.'); }
+    };
+    fr.readAsText(file);
+  };
+}
+
+function updateKcBar(){
+  const bar = $('#kcBar'); if(!bar) return;
+  const pct = clamp((Number(state.kecemasan.simpanan_sedia)||0) / Math.max(1,sasaranKecemasan()) * 100, 0, 100);
+  bar.style.width = pct.toFixed(1)+'%';
+}
+
+/* ---------- Simulasi ---------- */
+function monthsList(){
+  const arr=[]; let y=START_YEAR, m=START_MONTH;
+  for(let i=0;i<MONTHS;i++){
+    arr.push({y,m});
+    m++; if(m>12){m=1; y++;}
+  }
+  return arr;
+}
+function drawSimulasi(){
+  const infl = (Number(state.keperluan.inflasi_pct)||0)/100;
+  const baseNeed = bulananKeperluanBersih();
+  let baki = jumlahAsetCair();
+  const rows = $('#simRows'); rows.innerHTML='';
+  const seriesNeed=[], seriesBaki=[];
+  monthsList().forEach((d,i)=>{
+    const yr = Math.floor(i/12);
+    const need = Math.round(baseNeed * Math.pow(1+infl, yr));
+    const guna = Math.min(baki, need);
+    baki = Math.max(0, baki - guna);
+    seriesNeed.push(need);
+    seriesBaki.push(baki);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${String(d.m).padStart(2,'0')}/${d.y}</td><td>${fmt(need)}</td><td>${fmt(mikroPendapatan())}</td><td>${fmt(guna)}</td><td>${fmt(baki)}</td>`;
+    rows.appendChild(tr);
+  });
+  // mini kolum pada #simChart (baki)
+  const maxBaki = Math.max(...seriesBaki,1); const maxNeed=Math.max(...seriesNeed,1);
+  const sim = $('#simChart'); sim.innerHTML='';
+  for(let i=0;i<MONTHS;i+=5){ // ringkaskan setiap 5 bulan
+    const h = Math.round(seriesBaki[i]/maxBaki*100);
+    const b = document.createElement('div'); b.className='barv'; b.style.height = (h||2)+'%';
+    sim.appendChild(b);
+  }
+}
+
+function drawMiniBars(){
+  const need60 = jumlahKeperluan60();
+  const aset = jumlahAsetCair();
+  const edu = danaPendidikanTotal();
+  const defK = Math.max(0, sasaranKecemasan()-state.kecemasan.simpanan_sedia);
+  const max = Math.max(aset,need60,edu,defK,1);
+  const slots = [
+    {val:aset, label:'Aset'},
+    {val:need60, label:'60Bulan'},
+    {val:edu, label:'Pendidikan'},
+    {val:defK, label:'Kecemasan'}
+  ];
+  const host = $('#miniChart'); host.innerHTML='';
+  slots.forEach(s=>{
+    const d = document.createElement('div'); d.className='barv';
+    d.style.height = Math.max(2,Math.round(s.val/max*100))+'%';
+    d.title = `${s.label}: ${fmt(s.val)}`;
+    host.appendChild(d);
+  });
+}
+
+/* ---------- Init ---------- */
+loadLocal();
+renderTabs('overview');
+openTab('overview');
+</script>
+</body>
+</html>
